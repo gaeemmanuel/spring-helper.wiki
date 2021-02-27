@@ -1,9 +1,16 @@
 Spring-Helper is a very light weight framework to add filtering features to your Spring-Boot API in a reliable way, to do this it provides the minimal API.
+
 1. It provides abstract classes for adding filtering features to your entities.
+
 2. IT provides Spring configuration for dealing with URL configuration.
 
+
+
 # Install Spring-Helper
+
+
 ## Maven
+
 Add this dependency to your Spring-Boot project.
 ```xml
 <dependency>
@@ -15,11 +22,14 @@ Add this dependency to your Spring-Boot project.
 
 Refer this for other options/build tools
 
+
 ## Usage
+
 Lets take a look at an example, you can find the source used for this tutorial [here](https://github.com/gcorporationcare/spring-helper-sample).
 For our example, we will imagine an API describing shops with their products, the products' names can be browsed in different languages.
 
 ### Create your entities
+
 Spring-Helper provide you with 2 different types of entities:
 
 **1. Normal entities (extending the com.gcorp.entity.BaseEntity):**
@@ -188,6 +198,7 @@ Remark the @Translated annotation that is used to indicates that the name and de
 Find the full implementation of the entities and customized fields [here](https://github.com/gcorporationcare/spring-helper-sample/tree/master/src/main/java/com/gcorp/entity)
 
 ### Create the repositories
+
 In order to use our feature which will allow us to filter records from database by using URL query parameters, we must make our repositories implements the com.gcorp.repository.BaseRepository. There is simply 3 steps to do so:
 
 **1. Create an interface extending com.gcorp.repository.BaseRepository<Entity, ID>**
@@ -232,6 +243,7 @@ public interface ShopRepository
 You can check the full implementations of repositories [here](https://github.com/gcorporationcare/spring-helper-sample/tree/master/src/main/java/com/gcorp/repository)
 
 ### Create your services and controllers
+
 There is 4 type of services provided by Spring-Helper depending of your use cases:
 
 **1. BaseSearchableService<E, ID, R>:**
@@ -246,7 +258,7 @@ In our previous implementations, the Product records are owned by a Shop through
 In our final API, we will access products by their shop's ID: http://localhot:8080/shops/ID_SHOP/products.
 E represents your target entity, ID the type of its ID column, R the repository which deal with browing the record from database, P_ID is the ID type of parent entity.
 
-**2. BaseRegistrableService<E, ID, R>:**
+**3. BaseRegistrableService<E, ID, R>:**
 
 If the searchable services deal with the Read of CRUD API, the Create, Update and Delete operations are implemented by the registrable services.
 E represents your target entity, ID the type of its ID column, R the repository which deal with browing the record from database.
@@ -316,8 +328,8 @@ public class ShopService extends BaseRegistrableService<Shop, Long, ShopReposito
 }
 ```
 
-
 ### Configure your Spring-Boot API
+
 Spring-Helper provide you with basic Spring configuration for initializing the features described above; you just have to extends the com.gcorp.config.ApiConfig and override some methods in case you need to modify some default values (some header's name for example).
 ```java
 @Configuration
@@ -335,7 +347,10 @@ public class WebConfig extends ApiConfig {
 ```
 In case you need to translate messages from your API, just add i18n/message_[lang].properties into src/main/resources folder of your project.
 
-### Check your API
+
+
+# Check your API
+
 In order to test the features, you can download the full source code of our sample implementation [here](https://github.com/gcorporationcare/spring-helper-sample/archive/master.zip)
 Once downloaded and unzipped, browse to the folder through command line and launch the API by entering: **mvn spring-boot:run**.
 Now open your favorite browser and browse the url http://localhost:8080/swagger-ui.html.
